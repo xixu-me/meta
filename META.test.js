@@ -11,6 +11,7 @@ function loadMetaModule() {
   const wrapped = `${content}
 
 module.exports = {
+  buildLocationFilter,
   locations,
   generalConfig,
   tun,
@@ -103,15 +104,63 @@ test("generated tun config fully replaces the source tun settings", () => {
 });
 
 test("location filters avoid matching unrelated country names", () => {
-  const { locations } = loadMetaModule();
+  const { buildLocationFilter, locations } = loadMetaModule();
 
-  const india = locations.find((location) => location.name === "India 🇮🇳");
-  const canada = locations.find((location) => location.name === "Canada 🇨🇦");
+  const indiaFilter = mihomoRegex(
+    buildLocationFilter({
+      keywords: ["印度", "India"],
+      codes: ["IND", "IN"],
+      emoji: ["🇮🇳"],
+    }),
+  );
+  const canadaFilter = mihomoRegex(
+    buildLocationFilter({
+      keywords: ["加拿大", "Canada"],
+      codes: ["CAN", "CA"],
+      emoji: ["🇨🇦"],
+    }),
+  );
+  const australiaFilter = mihomoRegex(
+    buildLocationFilter({
+      keywords: ["澳大利亚", "澳洲", "Australia"],
+      codes: ["AUS", "AU"],
+      emoji: ["🇦🇺"],
+    }),
+  );
+  const usFilter = mihomoRegex(
+    buildLocationFilter({
+      keywords: ["美国", "United States of America", "United States"],
+      codes: ["USA", "US"],
+      emoji: ["🇺🇸"],
+    }),
+  );
 
-  assert.ok(india, "India location should exist");
-  assert.ok(canada, "Canada location should exist");
+  assert.equal(indiaFilter.test("Argentina 01"), false);
+  assert.equal(indiaFilter.test("Finland-IEPL"), false);
+  assert.equal(indiaFilter.test("IN-01"), true);
 
-  assert.equal(mihomoRegex(india.filter).test("Argentina 01"), false);
-  assert.equal(mihomoRegex(india.filter).test("Finland-IEPL"), false);
-  assert.equal(mihomoRegex(canada.filter).test("Singapore-Anycast"), false);
+  assert.equal(canadaFilter.test("Singapore-Anycast"), false);
+  assert.equal(canadaFilter.test("CA-01"), true);
+
+  assert.equal(australiaFilter.test("Austria 01"), false);
+  assert.equal(australiaFilter.test("Auto"), false);
+  assert.equal(australiaFilter.test("AU-01"), true);
+  assert.equal(australiaFilter.test("澳洲 01"), true);
+
+  assert.equal(usFilter.test("Australia 01"), false);
+  assert.equal(usFilter.test("Russia 01"), false);
+  assert.equal(usFilter.test("US-01"), true);
+
+  assert.ok(locations.length > 0, "at least one location should be configured");
+  for (const location of locations) {
+    assert.equal(typeof location.filter, "string");
+    const regex = mihomoRegex(location.filter);
+    for (const code of location.codes || []) {
+      assert.equal(
+        regex.test(`${code}-01`),
+        true,
+        `${location.name} filter should match code ${code}`,
+      );
+    }
+  }
 });
