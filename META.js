@@ -332,7 +332,7 @@ const serviceProxyGroupProxies = [
   ...staticProxyNames,
   "AUTO",
   "DIRECT",
-  "Chinese Mainland 🇨🇳",
+  // "Chinese Mainland 🇨🇳",
   ...locations.map(({ name }) => name),
 ];
 
@@ -451,7 +451,7 @@ const proxyGroups = [
       ...staticProxyNames,
       "AUTO",
       "DIRECT",
-      "Chinese Mainland 🇨🇳",
+      // "Chinese Mainland 🇨🇳",
       ...locations.map(({ name }) => name),
     ],
     icon: `${BASE_ICON_SET_URL}Proxy.png`,
@@ -476,7 +476,7 @@ const proxyGroups = [
       "PROXY",
       ...staticProxyNames,
       "AUTO",
-      "Chinese Mainland 🇨🇳",
+      // "Chinese Mainland 🇨🇳",
       ...locations.map(({ name }) => name),
     ],
     icon: `${BASE_ICON_SET_URL}Domestic.png`,
@@ -495,16 +495,16 @@ const proxyGroups = [
     proxies: ["REJECT", "DIRECT", ...staticProxyNames],
     icon: `${BASE_ICON_SET_URL}Advertising.png`,
   },
-  {
-    ...locationPolicyProxyGroupDefaults,
-    name: "Chinese Mainland 🇨🇳",
-    type: "select",
-    icon: `${LOCATION_ICON_SET_URL}china`,
-    proxies: ["REJECT"],
-    "include-all": true,
-    filter:
-      "(?i)\u5927\u9646|\u4e2d\u56fd|\u7535\u4fe1|\u79fb\u52a8|\u8054\u901a|Mainland|China|CN|mainland|china|cn|🇨🇳",
-  },
+  // {
+  //   ...locationPolicyProxyGroupDefaults,
+  //   name: "Chinese Mainland 🇨🇳",
+  //   type: "select",
+  //   icon: `${LOCATION_ICON_SET_URL}china`,
+  //   proxies: ["REJECT"],
+  //   "include-all": true,
+  //   filter:
+  //     "(?i)\u5927\u9646|\u4e2d\u56fd|\u7535\u4fe1|\u79fb\u52a8|\u8054\u901a|Mainland|China|CN|mainland|china|cn|🇨🇳",
+  // },
   ...generateLocationPolicyProxyGroups(
     locations,
     locationPolicyProxyGroupDefaults,
