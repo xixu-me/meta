@@ -60,6 +60,13 @@ const locations = [
     emoji: ["🇦🇷"],
   },
   {
+    name: "Australia 🇦🇺",
+    icon: `${LOCATION_ICON_SET_URL}australia`,
+    keywords: ["澳大利亚", "澳洲", "Australia"],
+    codes: ["AUS", "AU"],
+    emoji: ["🇦🇺"],
+  },
+  {
     name: "Canada 🇨🇦",
     icon: `${LOCATION_ICON_SET_URL}canada`,
     keywords: ["加拿大", "Canada"],
